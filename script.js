@@ -1,19 +1,68 @@
 
 const books = [
-  { title: "Suç ve Ceza", author: "Fyodor Dostoyevski", category: "Dünya Klasikleri" },
-  { title: "Çalıkuşu", author: "Reşat Nuri Güntekin", category: "Türk Klasikleri" },
-  { title: "Kürk Mantolu Madonna", author: "Sabahattin Ali", category: "Türk Klasikleri" },
-  { title: "Sefiller", author: "Victor Hugo", category: "Dünya Klasikleri" },
-  { title: "Mai ve Siyah", author: "Halit Ziya Uşaklıgil", category: "Türk Klasikleri" },
-  { title: "Savaş ve Barış", author: "Lev Tolstoy", category: "Dünya Klasikleri" },
-  { title: "İnce Memed", author: "Yaşar Kemal", category: "Türk Klasikleri" },
-  { title: "Dönüşüm", author: "Franz Kafka", category: "Dünya Klasikleri" },
-  { title: "Aşk-ı Memnu", author: "Halit Ziya Uşaklıgil", category: "Türk Klasikleri" },
-  { title: "Küçük Prens", author: "Antoine de Saint-Exupéry", category: "Dünya Klasikleri" }
+  {
+    title: "Suç ve Ceza",
+    author: "Fyodor Dostoyevski",
+    category: "Dünya Klasikleri",
+    cover: "https://covers.openlibrary.org/b/id/7222246-L.jpg"
+  },
+  {
+    title: "Çalıkuşu",
+    author: "Reşat Nuri Güntekin",
+    category: "Türk Klasikleri",
+    cover: "https://covers.openlibrary.org/b/isbn/9789751000000-L.jpg"
+  },
+  {
+    title: "Kürk Mantolu Madonna",
+    author: "Sabahattin Ali",
+    category: "Türk Klasikleri",
+    cover: "https://covers.openlibrary.org/b/isbn/9789753638029-L.jpg"
+  },
+  {
+    title: "Sefiller",
+    author: "Victor Hugo",
+    category: "Dünya Klasikleri",
+    cover: "https://covers.openlibrary.org/b/id/8231856-L.jpg"
+  },
+  {
+    title: "Mai ve Siyah",
+    author: "Halit Ziya Uşaklıgil",
+    category: "Türk Klasikleri",
+    cover: "https://covers.openlibrary.org/b/isbn/9789751000001-L.jpg"
+  },
+  {
+    title: "Savaş ve Barış",
+    author: "Lev Tolstoy",
+    category: "Dünya Klasikleri",
+    cover: "https://covers.openlibrary.org/b/id/10521270-L.jpg"
+  },
+  {
+    title: "İnce Memed",
+    author: "Yaşar Kemal",
+    category: "Türk Klasikleri",
+    cover: "https://covers.openlibrary.org/b/isbn/9789750807148-L.jpg"
+  },
+  {
+    title: "Dönüşüm",
+    author: "Franz Kafka",
+    category: "Dünya Klasikleri",
+    cover: "https://covers.openlibrary.org/b/id/8231854-L.jpg"
+  },
+  {
+    title: "Aşk-ı Memnu",
+    author: "Halit Ziya Uşaklıgil",
+    category: "Türk Klasikleri",
+    cover: "https://covers.openlibrary.org/b/isbn/9789751000002-L.jpg"
+  },
+  {
+    title: "Küçük Prens",
+    author: "Antoine de Saint-Exupéry",
+    category: "Dünya Klasikleri",
+    cover: "https://covers.openlibrary.org/b/id/10521258-L.jpg"
+  }
 ];
 
 const bookContainer = document.querySelector(".books");
-
 function showBooks(list) {
   bookContainer.innerHTML = "";
 
@@ -24,11 +73,27 @@ function showBooks(list) {
 
   list.forEach(book => {
     const article = document.createElement("article");
+
     article.innerHTML = `
+      <img
+        src="${book.cover}"
+        alt="${book.title} kitap kapağı"
+        style="width:160px;height:230px;object-fit:cover;border-radius:8px;"
+      >
       <h3>${book.title}</h3>
       <p>${book.author}</p>
       <small>${book.category}</small>
     `;
+
+    article.style.cssText = `
+      background:white;
+      padding:18px;
+      margin:12px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    `;
+
     bookContainer.appendChild(article);
   });
 }
