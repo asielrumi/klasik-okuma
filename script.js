@@ -4,7 +4,7 @@ const books = [
     title: "Suç ve Ceza",
     author: "Fyodor Dostoyevski",
     category: "Dünya Klasikleri",
-    cover: "https://covers.openlibrary.org/b/id/7222246-L.jpg"
+    cover: "https://covers.openlibrary.org/b/isbn/9786052237403-L.jpg"
   },
   {
     title: "Çalıkuşu",
