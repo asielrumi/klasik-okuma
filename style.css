@@ -1,0 +1,45 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #f8f3eb;
+  color: #38251f;
+}
+
+header {
+  background: #5b1825;
+  color: white;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+}
+
+main {
+  padding: 90px 8%;
+  text-align: center;
+}
+
+main h2 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+main p {
+  font-size: 19px;
+  line-height: 1.7;
+}
