@@ -1,4 +1,3 @@
-
 const books = [
   {
     title: "Suç ve Ceza",
@@ -10,7 +9,7 @@ const books = [
     title: "Çalıkuşu",
     author: "Reşat Nuri Güntekin",
     category: "Türk Klasikleri",
-    cover: "https://covers.openlibrary.org/b/isbn/9789751000000-L.jpg"
+    cover: "https://covers.openlibrary.org/b/olid/OL4274257M-L.jpg"
   },
   {
     title: "Kürk Mantolu Madonna",
@@ -22,46 +21,45 @@ const books = [
     title: "Sefiller",
     author: "Victor Hugo",
     category: "Dünya Klasikleri",
-    cover: "https://covers.openlibrary.org/b/id/8231856-L.jpg"
+    cover: ""
   },
   {
     title: "Mai ve Siyah",
     author: "Halit Ziya Uşaklıgil",
     category: "Türk Klasikleri",
-    cover: "https://covers.openlibrary.org/b/isbn/9789751000001-L.jpg"
+    cover: "https://covers.openlibrary.org/b/olid/OL35654627M-L.jpg"
   },
   {
     title: "Savaş ve Barış",
     author: "Lev Tolstoy",
     category: "Dünya Klasikleri",
-    cover: "https://covers.openlibrary.org/b/id/10521270-L.jpg"
+    cover: ""
   },
   {
     title: "İnce Memed",
     author: "Yaşar Kemal",
     category: "Türk Klasikleri",
-    cover: "https://covers.openlibrary.org/b/isbn/9789750807148-L.jpg"
+    cover: "https://covers.openlibrary.org/b/olid/OL44877925M-L.jpg"
   },
   {
     title: "Dönüşüm",
     author: "Franz Kafka",
     category: "Dünya Klasikleri",
-    cover: "https://covers.openlibrary.org/b/id/8231854-L.jpg"
+    cover: "https://covers.openlibrary.org/b/olid/OL35425051M-L.jpg"
   },
   {
     title: "Aşk-ı Memnu",
     author: "Halit Ziya Uşaklıgil",
     category: "Türk Klasikleri",
-    cover: "https://covers.openlibrary.org/b/isbn/9789751000002-L.jpg"
+    cover: "https://covers.openlibrary.org/b/olid/OL32199973M-L.jpg"
   },
   {
     title: "Küçük Prens",
     author: "Antoine de Saint-Exupéry",
     category: "Dünya Klasikleri",
-    cover: "https://covers.openlibrary.org/b/id/10521258-L.jpg"
+    cover: "https://covers.openlibrary.org/b/olid/OL35376534M-L.jpg"
   }
 ];
-
 const bookContainer = document.querySelector(".books");
 function showBooks(list) {
   bookContainer.innerHTML = "";
