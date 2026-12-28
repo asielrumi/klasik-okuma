@@ -9,7 +9,7 @@ const books = [
     title: "Çalıkuşu",
     author: "Reşat Nuri Güntekin",
     category: "Türk Klasikleri",
-    cover: "https://covers.openlibrary.org/b/olid/OL4274257M-L.jpg"
+    cover: "https://covers.openlibrary.org/b/olid/OL550184M-L.jpg"
   },
   {
     title: "Kürk Mantolu Madonna",
