@@ -63,6 +63,74 @@ const books = [
 ];
 
 const bookContainer = document.querySelector(".books");
+const readingSection = document.querySelector("#okuma");
+const librarySection = document.querySelector("#kutuphane");
+const wordList = document.querySelector("#wordList");
+
+let selectedCategory = "Tümü";
+let selectedWord = "";
+
+const dictionary = {
+  "mütereddit": {
+    meaning: "Karar vermekte zorlanan, tereddüt eden.",
+    synonym: "Kararsız",
+    example: "Mütereddit bir şekilde kapının önünde bekledi."
+  },
+  "müphem": {
+    meaning: "Açık ve belirgin olmayan, anlaşılması güç.",
+    synonym: "Belirsiz",
+    example: "Olayın bazı yönleri hâlâ müphemdi."
+  },
+  "mütevazı": {
+    meaning: "Gösterişten uzak, alçak gönüllü.",
+    synonym: "Alçak gönüllü",
+    example: "Oldukça mütevazı bir insandı."
+  },
+  "tefekkür": {
+    meaning: "Bir konu üzerinde derinlemesine düşünme.",
+    synonym: "Düşünme",
+    example: "Uzun bir tefekkür sürecine girdi."
+  },
+  "sükûnet": {
+    meaning: "Sessizlik ve huzurlu sakinlik.",
+    synonym: "Sakinlik",
+    example: "Evin içinde derin bir sükûnet vardı."
+  },
+  "ihtimam": {
+    meaning: "Bir işe özen ve dikkat gösterme.",
+    synonym: "Özen",
+    example: "Kitaplarını büyük bir ihtimamla korurdu."
+  },
+  "mukadderat": {
+    meaning: "Olacağı önceden belirlenmiş kabul edilen olaylar.",
+    synonym: "Kader",
+    example: "İnsan bazen mukadderatını değiştiremeyeceğini düşünür."
+  }
+};
+
+// Örnek metin. Bu metin herhangi bir kitabın orijinal bölümü değildir.
+const sampleText = `
+<p>Akşamın sessizliği yavaşça şehrin üzerine çökmüştü.
+Genç adam, pencerenin kenarında oturmuş, geçmişini
+düşünüyordu. İçinde tarif edemediği bir <span class="clickable-word" data-word="müphem">müphem</span>
+duygu vardı.</p>
+
+<p>Bir süre sonra derin bir <span class="clickable-word" data-word="tefekkür">tefekkür</span>
+içine daldı. Hayatının bundan sonraki yolunu seçmekte
+<span class="clickable-word" data-word="mütereddit">mütereddit</span> davranıyordu.
+Dışarıdaki <span class="clickable-word" data-word="sükûnet">sükûnet</span>,
+düşüncelerini daha da belirginleştiriyordu.</p>
+
+<p>Masasının üzerindeki eski defteri aldı. Sayfalarını
+büyük bir <span class="clickable-word" data-word="ihtimam">ihtimam</span> ile çevirdi.
+İnsan, bazen kendi <span class="clickable-word" data-word="mukadderat">mukadderat</span>
+üzerine düşünürken geçmişteki küçük kararların
+önemini daha iyi anlıyordu.</p>
+
+<p>Sonunda kendisine karşı daha <span class="clickable-word" data-word="mütevazı">mütevazı</span>
+olması gerektiğini fark etti. Yeni bir başlangıç için
+henüz geç değildi.</p>
+`;
 
 function showBooks(list) {
   bookContainer.innerHTML = "";
@@ -74,14 +142,17 @@ function showBooks(list) {
 
   list.forEach(book => {
     const article = document.createElement("article");
-
-    article.style.cssText =
-      "background:white;padding:18px;margin:12px;border-radius:12px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,0.1);";
+    article.className = "book-card";
 
     const img = document.createElement("img");
     img.alt = book.title + " kitap kapağı";
-    img.style.cssText =
-      "width:160px;height:230px;object-fit:cover;border-radius:8px;";
+    img.className = "book-cover";
+
+    if (book.cover) {
+      img.src = book.cover;
+    } else {
+      img.src = "https://placehold.co/160x230/f0e5d7/5b1825?text=Kitap";
+    }
 
     const title = document.createElement("h3");
     title.textContent = book.title;
@@ -92,71 +163,31 @@ function showBooks(list) {
     const category = document.createElement("small");
     category.textContent = book.category;
 
-    article.append(img, title, author, category);
+    const button = document.createElement("button");
+    button.className = "primary-button";
+    button.textContent = "Okuma ekranını aç";
+    button.addEventListener("click", () => openBook(book));
+
+    article.append(img, title, author, category, button);
     bookContainer.appendChild(article);
-
-    const specialBooks = [
-      "Çalıkuşu",
-      "Savaş ve Barış",
-      "Sefiller",
-      "İnce Memed"
-    ];
-
-    if (specialBooks.includes(book.title)) {
-      const query = encodeURIComponent(
-        "intitle:" + book.title + " inauthor:" + book.author
-      );
-
-      fetch("https://www.googleapis.com/books/v1/volumes?q=" + query)
-        .then(response => response.json())
-        .then(data => {
-          const result = data.items?.find(
-            item => item.volumeInfo?.imageLinks?.thumbnail
-          );
-
-          if (result) {
-            img.src = result.volumeInfo.imageLinks.thumbnail
-              .replace("http://", "https://");
-          } else {
-            img.alt = book.title + " kapağı bulunamadı";
-          }
-        })
-        .catch(() => {
-          img.alt = book.title + " kapağı yüklenemedi";
-        });
-    } else if (book.cover) {
-      img.src = book.cover;
-    } else {
-      img.alt = book.title + " kapak görseli yok";
-    }
-
-    img.onerror = () => {
-      img.alt = book.title + " kapak görseli yüklenemedi";
-    };
   });
 }
 
+// Kitap arama alanı
 const searchInput = document.createElement("input");
 searchInput.placeholder = "Kitap veya yazar ara...";
 searchInput.id = "bookSearch";
-searchInput.style.cssText =
-  "padding:12px;width:80%;max-width:450px;margin:25px auto;border:1px solid #8b5960;border-radius:8px;display:block;font-size:16px";
 
-document.querySelector("#kutuphane").insertBefore(
-  searchInput,
-  bookContainer
-);
+librarySection.insertBefore(searchInput, bookContainer);
 
-let selectedCategory = "Tümü";
-
+// Kategori filtreleri
 const filterContainer = document.createElement("div");
-filterContainer.style.cssText = "text-align:center;margin:20px";
+filterContainer.className = "filter-container";
 
 ["Tümü", "Türk Klasikleri", "Dünya Klasikleri"].forEach(category => {
   const button = document.createElement("button");
   button.textContent = category;
-  button.style.cssText =
-    "padding:10px 16px;margin:5px;border:0;border-radius:20px;background:#5b1825;color:white;cursor:pointer";
+  button.className = "filter-button";
 
   button.addEventListener("click", () => {
     selectedCategory = category;
@@ -166,10 +197,7 @@ filterContainer.style.cssText = "text-align:center;margin:20px";
   filterContainer.appendChild(button);
 });
 
-document.querySelector("#kutuphane").insertBefore(
-  filterContainer,
-  bookContainer
-);
+librarySection.insertBefore(filterContainer, bookContainer);
 
 function filterBooks() {
   const search = searchInput.value.toLocaleLowerCase("tr-TR");
@@ -191,4 +219,140 @@ function filterBooks() {
 
 searchInput.addEventListener("input", filterBooks);
 
+// Kitap okuma ekranı
+function openBook(book) {
+  document.querySelector("#readingTitle").textContent = book.title;
+  document.querySelector("#readingAuthor").textContent = book.author;
+  document.querySelector("#readingText").innerHTML = sampleText;
+
+  librarySection.hidden = true;
+  readingSection.hidden = false;
+
+  document.querySelector("#wordPopup").hidden = true;
+  readingSection.scrollIntoView({ behavior: "smooth" });
+}
+
+document.querySelector("#backToLibrary").addEventListener("click", () => {
+  readingSection.hidden = true;
+  librarySection.hidden = false;
+  document.querySelector("#wordPopup").hidden = true;
+  librarySection.scrollIntoView({ behavior: "smooth" });
+});
+
+// Kelimeye tıklama
+document.querySelector("#readingText").addEventListener("click", event => {
+  const wordElement = event.target.closest(".clickable-word");
+
+  if (!wordElement) return;
+
+  const word = wordElement.dataset.word;
+  const info = dictionary[word];
+
+  if (!info) return;
+
+  selectedWord = word;
+
+  document.querySelector("#popupWord").textContent = word;
+  document.querySelector("#popupMeaning").textContent = info.meaning;
+  document.querySelector("#popupSynonym").textContent = info.synonym;
+  document.querySelector("#popupExample").textContent = info.example;
+  document.querySelector("#saveMessage").textContent = "";
+
+  const savedWords = getSavedWords();
+
+  document.querySelector("#saveWord").textContent =
+    savedWords.some(item => item.word === word)
+      ? "Kelime defterimde kayıtlı"
+      : "Kelime defterime ekle";
+
+  document.querySelector("#wordPopup").hidden = false;
+});
+
+// Kelime penceresini kapatma
+document.querySelector("#closePopup").addEventListener("click", () => {
+  document.querySelector("#wordPopup").hidden = true;
+});
+
+// Kelime defteri kayıtlarını alma
+function getSavedWords() {
+  try {
+    return JSON.parse(localStorage.getItem("klasikOkumaWords")) || [];
+  } catch {
+    return [];
+  }
+}
+
+// Kelimeyi deftere kaydetme
+document.querySelector("#saveWord").addEventListener("click", () => {
+  const savedWords = getSavedWords();
+
+  if (savedWords.some(item => item.word === selectedWord)) {
+    document.querySelector("#saveMessage").textContent =
+      "Bu kelime zaten defterinde kayıtlı.";
+    return;
+  }
+
+  savedWords.push({
+    word: selectedWord,
+    ...dictionary[selectedWord]
+  });
+
+  localStorage.setItem("klasikOkumaWords", JSON.stringify(savedWords));
+
+  document.querySelector("#saveMessage").textContent =
+    "Kelime defterine eklendi!";
+
+  document.querySelector("#saveWord").textContent =
+    "Kelime defterimde kayıtlı";
+
+  showSavedWords();
+});
+
+// Kelime defterini gösterme
+function showSavedWords() {
+  const savedWords = getSavedWords();
+  wordList.innerHTML = "";
+
+  if (savedWords.length === 0) {
+    wordList.innerHTML =
+      "<p class='empty-message'>Henüz kelime eklemedin. Okuma ekranından kelime ekleyebilirsin.</p>";
+    return;
+  }
+
+  savedWords.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "word-card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.word;
+
+    const meaning = document.createElement("p");
+    meaning.textContent = item.meaning;
+
+    const synonym = document.createElement("p");
+    synonym.textContent = "Eş anlamlı: " + item.synonym;
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "remove-button";
+    removeButton.textContent = "Defterden sil";
+
+    removeButton.addEventListener("click", () => {
+      const updatedWords = getSavedWords().filter(
+        word => word.word !== item.word
+      );
+
+      localStorage.setItem(
+        "klasikOkumaWords",
+        JSON.stringify(updatedWords)
+      );
+
+      showSavedWords();
+    });
+
+    card.append(title, meaning, synonym, removeButton);
+    wordList.appendChild(card);
+  });
+}
+
+showSavedWords();
 showBooks(books);
