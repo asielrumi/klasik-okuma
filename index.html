@@ -10,77 +10,186 @@
 <body>
 
 <header>
-  <h1>Klasik Okuma</h1>
-  <nav>
+  <a class="logo" href="#anasayfa">Klasik Okuma</a>
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <nav id="navMenu">
     <a href="#anasayfa">Ana Sayfa</a>
     <a href="#kutuphane">Kütüphane</a>
+    <a href="#okuma">Okuma</a>
     <a href="#kelimeler">Kelime Defterim</a>
-    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#listeler">Listelerim</a>
+    <a href="#kesfet">Keşfet</a>
+    <a href="#sonlar">Alternatif Sonlar</a>
+    <a href="#profil">Profilim</a>
   </nav>
 </header>
 
-<main id="anasayfa">
-  <p>HER SAYFADA YENİ BİR DÜNYA</p>
-  <h2>Edebiyatın büyülü dünyasına hoş geldin.</h2>
-  <p>
-    Klasikleri yeniden keşfet, kelimelerin gücünü hisset
-    ve kendi edebiyat yolculuğunu başlat.
-  </p>
+<main>
+  <section id="anasayfa" class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">HER SAYFADA YENİ BİR DÜNYA</span>
+      <h1>Edebiyatın büyülü dünyasına hoş geldin.</h1>
+      <p>Klasikleri yeniden keşfet, kelimelerin gücünü hisset ve kendi edebiyat yolculuğunu başlat.</p>
+      <a class="primary-btn" href="#kutuphane">Kütüphaneyi keşfet</a>
+    </div>
+  </section>
+
+  <section class="section" id="kutuphane">
+    <div class="section-heading">
+      <span class="eyebrow">OKUMA YOLCULUĞUN</span>
+      <h2>Kütüphanemiz</h2>
+      <p>Yeni dünyalar keşfetmek için bir kitap seç.</p>
+    </div>
+    <div class="search-area">
+      <input id="searchInput" type="search" placeholder="Kitap veya yazar ara...">
+      <select id="categoryFilter">
+        <option value="Tümü">Tüm kategoriler</option>
+        <option value="Türk Klasikleri">Türk Klasikleri</option>
+        <option value="Dünya Klasikleri">Dünya Klasikleri</option>
+        <option value="Çocuk ve Gençlik">Çocuk ve Gençlik</option>
+      </select>
+    </div>
+    <div id="bookGrid" class="book-grid"></div>
+    <p id="emptyBooks" class="empty-message" hidden>Aradığın kitap bulunamadı.</p>
+  </section>
+
+  <section id="okuma" class="section reader-section" hidden>
+    <div class="section-heading">
+      <span class="eyebrow">KİTAP OKUMA ALANI</span>
+      <h2 id="readerTitle">Okuma ekranı</h2>
+      <p id="readerAuthor"></p>
+    </div>
+    <div class="reader-tools">
+      <button id="fontDown" class="small-btn">A−</button>
+      <button id="fontUp" class="small-btn">A+</button>
+      <button id="markReading" class="small-btn">Okunuyor olarak işaretle</button>
+      <button id="markRead" class="small-btn">Okundu olarak işaretle</button>
+    </div>
+    <p class="reader-note">Bu sürümde örnek okuma metni kullanılır. Kitapların tam metinleri henüz eklenmemiştir. Vurgulanan kelimelere dokunarak sözlük bilgilerini görebilirsin.</p>
+    <article id="readingText" class="reading-text"></article>
+    <button id="backToLibrary" class="secondary-btn">← Kütüphaneye dön</button>
+  </section>
+
+  <section id="kelimeler" class="section">
+    <div class="section-heading">
+      <span class="eyebrow">KENDİ SÖZLÜĞÜNÜ OLUŞTUR</span>
+      <h2>Kelime Defterim</h2>
+      <p>Okurken keşfettiğin kelimeleri burada sakla.</p>
+    </div>
+    <div id="wordList" class="word-grid"></div>
+    <p id="emptyWords" class="empty-message">Henüz kelime kaydetmedin. Okuma ekranında vurgulanan kelimelere dokunabilirsin.</p>
+  </section>
+
+  <section id="listeler" class="section">
+    <div class="section-heading">
+      <span class="eyebrow">KİŞİSEL KÜTÜPHANEN</span>
+      <h2>Okuma Listelerim</h2>
+      <p>Kitaplarını okuma durumuna göre düzenle.</p>
+    </div>
+    <div class="list-tabs">
+      <button class="list-tab active" data-list="later">Sonra okuyacağım</button>
+      <button class="list-tab" data-list="reading">Okuyorum</button>
+      <button class="list-tab" data-list="read">Okudum</button>
+    </div>
+    <div id="personalBookList" class="book-grid"></div>
+    <p id="emptyPersonalList" class="empty-message">Bu listede henüz kitap yok.</p>
+  </section>
+
+  <section id="kesfet" class="section discover-section">
+    <div class="section-heading">
+      <span class="eyebrow">YENİ DÜNYALAR</span>
+      <h2>Keşfetmeye devam et</h2>
+      <p>Her kitap yeni bir düşünce, her yazar yeni bir bakış açısı.</p>
+    </div>
+    <div class="discover-grid">
+      <a href="#kutuphane" class="discover-card">
+        <span>📚</span>
+        <h3>Klasikleri keşfet</h3>
+        <p>Türk ve dünya edebiyatından eserleri incele.</p>
+      </a>
+      <a href="#kelimeler" class="discover-card">
+        <span>✒️</span>
+        <h3>Kelimelerini biriktir</h3>
+        <p>Yeni öğrendiğin kelimelerle kendi sözlüğünü oluştur.</p>
+      </a>
+      <a href="#sonlar" class="discover-card">
+        <span>📝</span>
+        <h3>Hayal gücünü kullan</h3>
+        <p>Kitapların sonlarını kendi düşüncelerinle yeniden yaz.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="sonlar" class="section">
+    <div class="section-heading">
+      <span class="eyebrow">YARATICILIĞINI KONUŞTUR</span>
+      <h2>Alternatif Kitap Sonları</h2>
+      <p>Bir kitabın sonunu değiştirebilseydin nasıl yazardın?</p>
+    </div>
+    <form id="endingForm" class="ending-form">
+      <label for="endingBook">Kitap adı</label>
+      <input id="endingBook" required placeholder="Kitabın adı">
+      <label for="endingTitle">Alternatif sonuna bir başlık ver</label>
+      <input id="endingTitle" required placeholder="Başlık">
+      <label for="endingText">Kendi sonunu yaz</label>
+      <textarea id="endingText" rows="6" required placeholder="Hayalindeki sonu buraya yaz..."></textarea>
+      <button class="primary-btn" type="submit">Alternatif sonumu kaydet</button>
+    </form>
+    <div id="endingList" class="ending-list"></div>
+  </section>
+
+  <section id="profil" class="section profile-section">
+    <div class="section-heading">
+      <span class="eyebrow">KENDİ EDEBİYAT ALANIN</span>
+      <h2>Profilim</h2>
+      <p>Profilini düzenle ve okuma yolculuğunu takip et.</p>
+    </div>
+    <div class="profile-card">
+      <img id="profileImage" class="profile-image" src="https://placehold.co/120x120/f0e4d3/5b1825?text=Profil" alt="Profil fotoğrafı">
+      <label class="upload-label" for="profileUpload">Profil fotoğrafı seç</label>
+      <input id="profileUpload" type="file" accept="image/*" hidden>
+      <label for="profileName">Adın</label>
+      <input id="profileName" maxlength="40" placeholder="Adını yaz">
+      <label for="profileBio">Biyografin</label>
+      <textarea id="profileBio" maxlength="250" rows="3" placeholder="Kendinden biraz bahset..."></textarea>
+      <label class="privacy-label">
+        <input type="checkbox" id="publicProfile">
+        Profil bilgilerimi bu tarayıcıda herkese açık olarak işaretle
+      </label>
+      <button id="saveProfile" class="primary-btn">Profili kaydet</button>
+      <p id="profileMessage" class="form-message"></p>
+    </div>
+    <div class="profile-stats">
+      <div><strong id="readCount">0</strong><span>Okunan kitap</span></div>
+      <div><strong id="wordCount">0</strong><span>Kaydedilen kelime</span></div>
+      <div><strong id="endingCount">0</strong><span>Alternatif son</span></div>
+    </div>
+    <p class="reader-note">Profil ve liste bilgileri bu tarayıcıda saklanır. Gerçek kullanıcı hesapları veya internet üzerinden herkese açık paylaşım bu sürümde bulunmaz.</p>
+  </section>
+
+  <section id="hakkimizda" class="section about-section">
+    <div class="section-heading">
+      <span class="eyebrow">BİZ KİMİZ?</span>
+      <h2>Hakkımızda</h2>
+    </div>
+    <p>Klasik Okuma, edebiyatı daha erişilebilir ve etkileşimli hâle getirmeyi amaçlayan bir dijital okuma platformudur. Okurların kitaplarla bağ kurmasını, yeni kelimeler öğrenmesini ve kendi edebî düşüncelerini paylaşmak üzere geliştirmesini hedefler.</p>
+  </section>
 </main>
 
-<section id="kutuphane">
-  <h2>Kütüphanemiz</h2>
-  <p class="section-intro">Bir kitap seç ve okuma yolculuğuna başla.</p>
-  <div class="books"></div>
-</section>
-
-<section id="okuma" hidden>
-  <button id="backToLibrary" class="back-button">← Kütüphaneye dön</button>
-  <h2 id="readingTitle">Kitap adı</h2>
-  <p id="readingAuthor"></p>
-
-  <div class="reading-info">
-    <p>Örnek okuma metni</p>
-    <p>Metindeki vurgulanmış kelimelere dokunarak anlamlarını öğrenebilirsin.</p>
-  </div>
-
-  <article id="readingText" class="reading-text"></article>
-
-  <div id="wordPopup" class="word-popup" hidden>
-    <button id="closePopup" class="close-popup" aria-label="Kapat">×</button>
-    <h3 id="popupWord"></h3>
-    <p><strong>Anlamı:</strong> <span id="popupMeaning"></span></p>
-    <p><strong>Eş anlamlısı:</strong> <span id="popupSynonym"></span></p>
-    <p><strong>Örnek:</strong> <span id="popupExample"></span></p>
-    <button id="saveWord" class="primary-button">Kelime defterime ekle</button>
-    <p id="saveMessage" class="save-message"></p>
-  </div>
-</section>
-
-<section id="kelimeler">
-  <h2>Kişisel Kelime Defterim</h2>
-  <p class="section-intro">Öğrendiğin kelimeleri burada biriktirebilirsin.</p>
-  <div id="wordList" class="word-list"></div>
-</section>
-
-<section id="kesfet">
-  <h2>Keşfetmeye devam et</h2>
-  <p>Yeni yazarlar, yeni kitaplar ve yeni kelimeler seni bekliyor.</p>
-</section>
-
-<section id="hakkimizda">
-  <h2>Hakkımızda</h2>
-  <p>
-    Klasik Okuma, edebiyatı herkes için daha erişilebilir
-    ve keyifli hâle getirmeyi amaçlayan bir platformdur.
-  </p>
-</section>
+<div id="wordPopup" class="word-popup" hidden>
+  <button id="closePopup" class="close-popup" aria-label="Kapat">×</button>
+  <h3 id="popupWord"></h3>
+  <p><strong>Anlamı:</strong> <span id="popupMeaning"></span></p>
+  <p><strong>Eş anlamlısı:</strong> <span id="popupSynonym"></span></p>
+  <p><strong>Örnek:</strong> <span id="popupExample"></span></p>
+  <button id="saveWord" class="primary-btn">Kelime defterime ekle</button>
+  <p id="wordMessage" class="form-message"></p>
+</div>
 
 <footer>
-  <p>© 2026 Klasik Okuma</p>
+  <p>© 2026 Klasik Okuma | Her sayfada yeni bir dünya.</p>
 </footer>
 
 <script src="script.js"></script>
 </body>
 </html>
-
