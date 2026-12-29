@@ -1,3 +1,4 @@
+
 * {
   margin: 0;
   padding: 0;
@@ -8,6 +9,7 @@ body {
   font-family: Georgia, serif;
   background: #f8f3eb;
   color: #38251f;
+  line-height: 1.6;
 }
 
 header {
@@ -17,16 +19,27 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 header h1 {
   font-size: 28px;
 }
 
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 22px;
+}
+
+nav a:hover {
+  color: #e8c9a8;
 }
 
 main {
@@ -36,10 +49,267 @@ main {
 
 main h2 {
   font-size: 42px;
-  margin-bottom: 20px;
+  margin: 15px 0 20px;
 }
 
 main p {
   font-size: 19px;
   line-height: 1.7;
+}
+
+section {
+  padding: 55px 8%;
+  text-align: center;
+}
+
+section h2 {
+  color: #5b1825;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.section-intro {
+  margin-bottom: 25px;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.book-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.book-cover {
+  width: 160px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eee3d6;
+}
+
+.book-card h3 {
+  color: #5b1825;
+  margin-top: 8px;
+}
+
+.book-card small {
+  color: #80645b;
+}
+
+#bookSearch {
+  padding: 13px;
+  width: 90%;
+  max-width: 450px;
+  margin: 25px auto 15px;
+  border: 1px solid #8b5960;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.filter-container {
+  margin: 15px;
+}
+
+.filter-button,
+.primary-button,
+.remove-button,
+.back-button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.filter-button,
+.primary-button,
+.back-button {
+  background: #5b1825;
+  color: white;
+}
+
+.filter-button {
+  margin: 5px;
+}
+
+.primary-button {
+  margin-top: 10px;
+}
+
+.filter-button:hover,
+.primary-button:hover,
+.back-button:hover {
+  background: #813445;
+}
+
+#okuma {
+  max-width: 900px;
+  margin: auto;
+}
+
+.back-button {
+  margin-bottom: 25px;
+}
+
+#readingAuthor {
+  color: #80645b;
+  margin-bottom: 20px;
+}
+
+.reading-info {
+  background: #eee4d7;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.reading-text {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 19px;
+  line-height: 2;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.reading-text p {
+  margin-bottom: 20px;
+}
+
+.clickable-word {
+  color: #8b263b;
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  cursor: pointer;
+}
+
+.word-popup {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e2d3c4;
+  border-left: 5px solid #5b1825;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px auto;
+  max-width: 550px;
+  text-align: left;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+}
+
+.word-popup h3 {
+  color: #5b1825;
+  margin-bottom: 12px;
+}
+
+.word-popup p {
+  margin: 8px 0;
+}
+
+.close-popup {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+  color: #5b1825;
+}
+
+.save-message {
+  color: #426b43;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.word-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.word-card h3 {
+  color: #5b1825;
+  margin-bottom: 10px;
+}
+
+.word-card p {
+  margin: 7px 0;
+}
+
+.remove-button {
+  background: #eee4d7;
+  color: #5b1825;
+  margin-top: 12px;
+}
+
+.remove-button:hover {
+  background: #e1d1c1;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+}
+
+footer {
+  background: #5b1825;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  main {
+    padding: 60px 6%;
+  }
+
+  main h2 {
+    font-size: 30px;
+  }
+
+  section {
+    padding: 40px 6%;
+  }
+
+  .reading-text {
+    padding: 20px;
+    font-size: 17px;
+  }
 }
