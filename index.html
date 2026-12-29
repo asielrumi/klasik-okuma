@@ -14,7 +14,7 @@
   <nav>
     <a href="#anasayfa">Ana Sayfa</a>
     <a href="#kutuphane">Kütüphane</a>
-    <a href="#kesfet">Keşfet</a>
+    <a href="#kelimeler">Kelime Defterim</a>
     <a href="#hakkimizda">Hakkımızda</a>
   </nav>
 </header>
@@ -30,20 +30,37 @@
 
 <section id="kutuphane">
   <h2>Kütüphanemiz</h2>
-  <div class="books">
-    <article>
-      <h3>Suç ve Ceza</h3>
-      <p>Fyodor Dostoyevski</p>
-    </article>
-    <article>
-      <h3>Çalıkuşu</h3>
-      <p>Reşat Nuri Güntekin</p>
-    </article>
-    <article>
-      <h3>Kürk Mantolu Madonna</h3>
-      <p>Sabahattin Ali</p>
-    </article>
+  <p class="section-intro">Bir kitap seç ve okuma yolculuğuna başla.</p>
+  <div class="books"></div>
+</section>
+
+<section id="okuma" hidden>
+  <button id="backToLibrary" class="back-button">← Kütüphaneye dön</button>
+  <h2 id="readingTitle">Kitap adı</h2>
+  <p id="readingAuthor"></p>
+
+  <div class="reading-info">
+    <p>Örnek okuma metni</p>
+    <p>Metindeki vurgulanmış kelimelere dokunarak anlamlarını öğrenebilirsin.</p>
   </div>
+
+  <article id="readingText" class="reading-text"></article>
+
+  <div id="wordPopup" class="word-popup" hidden>
+    <button id="closePopup" class="close-popup" aria-label="Kapat">×</button>
+    <h3 id="popupWord"></h3>
+    <p><strong>Anlamı:</strong> <span id="popupMeaning"></span></p>
+    <p><strong>Eş anlamlısı:</strong> <span id="popupSynonym"></span></p>
+    <p><strong>Örnek:</strong> <span id="popupExample"></span></p>
+    <button id="saveWord" class="primary-button">Kelime defterime ekle</button>
+    <p id="saveMessage" class="save-message"></p>
+  </div>
+</section>
+
+<section id="kelimeler">
+  <h2>Kişisel Kelime Defterim</h2>
+  <p class="section-intro">Öğrendiğin kelimeleri burada biriktirebilirsin.</p>
+  <div id="wordList" class="word-list"></div>
 </section>
 
 <section id="kesfet">
@@ -53,12 +70,17 @@
 
 <section id="hakkimizda">
   <h2>Hakkımızda</h2>
-  <p>Klasik Okuma, edebiyatı herkes için daha erişilebilir ve keyifli hâle getirmeyi amaçlayan bir platformdur.</p>
+  <p>
+    Klasik Okuma, edebiyatı herkes için daha erişilebilir
+    ve keyifli hâle getirmeyi amaçlayan bir platformdur.
+  </p>
 </section>
 
 <footer>
   <p>© 2026 Klasik Okuma</p>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>
+
